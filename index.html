@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wallpaper Creator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#121212;
+color:white;
+display:flex;
+justify-content:center;
+padding:30px;
+}
+
+.container{
+width:420px;
+}
+
+.preview{
+height:700px;
+border-radius:35px;
+overflow:hidden;
+background:#0d0d0d;
+position:relative;
+box-shadow:0 0 30px rgba(0,0,0,.5);
+}
+
+.time{
+position:absolute;
+top:70px;
+width:100%;
+text-align:center;
+font-size:70px;
+font-weight:bold;
+z-index:100;
+}
+
+.date{
+position:absolute;
+top:40px;
+width:100%;
+text-align:center;
+font-size:18px;
+opacity:.8;
+z-index:100;
+}
+
+.layer{
+position:absolute;
+bottom:0;
+width:100%;
+}
+
+svg{
+display:block;
+width:100%;
+height:auto;
+}
+
+.controls{
+margin-top:25px;
+}
+
+h3{
+margin-bottom:10px;
+letter-spacing:2px;
+font-weight:normal;
+}
+
+.palette{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.color{
+width:55px;
+height:55px;
+border-radius:12px;
+cursor:pointer;
+border:3px solid transparent;
+}
+
+.color:hover{
+border-color:white;
+}
+
+.beige{
+background:linear-gradient(90deg,#000,#777,#ddd);
+}
+
+.blue{
+background:linear-gradient(90deg,#001B44,#2364ff,#dff5ff);
+}
+
+.orange{
+background:linear-gradient(90deg,#03254c,#ff6a3d,#fff1cf);
+}
+
+.purple{
+background:linear-gradient(90deg,#240046,#7b2cbf,#f5e8ff);
+}
+
+.green{
+background:linear-gradient(90deg,#081c15,#40916c,#f1ffe7);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="preview">
+
+<div class="date">Sunday, 14 June</div>
+<div class="time">09:41</div>
+
+<div id="layers"></div>
+
+</div>
+
+<div class="controls">
+
+<h3>COLOR PALETTE</h3>
+
+<div class="palette">
+
+<div class="color beige" onclick="changeTheme('beige')"></div>
+<div class="color blue" onclick="changeTheme('blue')"></div>
+<div class="color orange" onclick="changeTheme('orange')"></div>
+<div class="color purple" onclick="changeTheme('purple')"></div>
+<div class="color green" onclick="changeTheme('green')"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const themes={
+beige:[
+"#3d3935",
+"#66615a",
+"#8d867d",
+"#b9b1a4",
+"#ece5da"
+],
+blue:[
+"#08203e",
+"#154c79",
+"#2d82ff",
+"#8ac5ff",
+"#eef9ff"
+],
+orange:[
+"#2b0a0a",
+"#803300",
+"#ff6600",
+"#ffc46d",
+"#fff5d8"
+],
+purple:[
+"#1e0033",
+"#530080",
+"#8b2cff",
+"#bf8fff",
+"#f4e7ff"
+],
+green:[
+"#081c15",
+"#1b4332",
+"#40916c",
+"#95d5b2",
+"#f1faee"
+]
+};
+
+function randomPath(height){
+
+let path=`M0 ${height}`;
+
+for(let x=0;x<=420;x+=20){
+
+let y=height+(Math.random()*30-15);
+
+path+=` L${x} ${y}`;
+
+}
+
+path+=` L420 700 L0 700 Z`;
+
+return path;
+
+}
+
+function draw(theme){
+
+const container=document.getElementById("layers");
+container.innerHTML="";
+
+let start=350;
+
+themes[theme].forEach((color,index)=>{
+
+let svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+
+svg.setAttribute("class","layer");
+svg.setAttribute("viewBox","0 0 420 700");
+
+let path=document.createElementNS("http://www.w3.org/2000/svg","path");
+
+path.setAttribute("d",randomPath(start+(index*55)));
+path.setAttribute("fill",color);
+
+svg.appendChild(path);
+
+container.appendChild(svg);
+
+});
+
+}
+
+function changeTheme(name){
+draw(name);
+}
+
+draw("beige");
+
+</script>
+
+</body>
+</html>
